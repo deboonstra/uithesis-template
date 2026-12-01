@@ -1,0 +1,61 @@
+% Custom commands
+%
+% Put your own shortcuts here so notation stays consistent across
+% chapters. The math examples below are only a starting point; delete
+% or replace them. Keep \thesisfig and thesistbl, since the chapters
+% use them for accessible figures and tagged tables.
+%
+% \providecommand only defines a command if it does not already exist,
+% so it will never silently overwrite something from a package. Use
+% \renewcommand when you really do mean to replace an existing command.
+
+% Bold letters use \symbf (from the math font) rather than \mathbf
+% (from the text font), so accents like \hat and \tilde center
+% correctly under unicode-math
+\providecommand{\X}{\symbf{X}}
+\providecommand{\y}{\symbf{y}}
+\providecommand{\x}{\symbf{x}}
+\providecommand{\V}{\symbf{V}}
+\providecommand{\I}{\symbf{I}} % identity matrix
+
+% Bold Greek: \symbfit for lowercase (bold italic), \symbf for
+% uppercase (bold upright). Accented letters are wrapped in an extra
+% pair of braces so a subscript written after them (e.g. \bbh_{j})
+% doesn't end up under the accent.
+\providecommand{\bb}{\symbfit{\beta}}
+\providecommand{\bbh}{{\widehat{\symbfit{\beta}}}}
+\providecommand{\beps}{\symbfit{\varepsilon}}
+\providecommand{\bS}{\symbf{\Sigma}}
+
+% Operators
+\providecommand{\Ex}{\mathbb{E}}
+\providecommand{\var}{\textrm{Var}}
+\providecommand{\cov}{\textrm{Cov}}
+\providecommand{\Tr}{^{\scriptscriptstyle\top}}
+\providecommand{\real}{\mathbb{R}}
+
+% Figures at full line width, with optional alt text for PDF tagging
+% Usage: \thesisfig[<alt text>]{<file>}
+% Alt text should be plain text only (no math mode or formatting).
+% Without the optional argument, tagpdf warns and falls back to the
+% file name, so the log doubles as a list of figures still missing alt text.
+\NewDocumentCommand{\thesisfig}{o m}{%
+  \IfNoValueTF{#1}
+    {\includegraphics[width=\linewidth]{#2}}%
+    {\includegraphics[width=\linewidth, alt={#1}]{#2}}%
+}
+
+% Environment for tables
+% Usage: \begin{thesistbl}[<font size>] ... \end{thesistbl}
+% The optional size (default \normalsize) applies to the table body.
+% Captions stay at normal size and span the full text width.
+% Use \captionof{table}{...} (from capt-of) for the caption.
+\NewDocumentEnvironment{thesistbl}{O{\normalsize}}
+  {%
+    \begin{table}[htbp]
+    \centering
+    #1%
+  }
+  {%
+    \end{table}%
+  }

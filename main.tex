@@ -1,0 +1,122 @@
+% University of Iowa thesis template (LuaLaTeX, tagged PDF)
+%
+% Build from the command line with `make` (or just `latexmk`), or with
+% the LaTeX Workshop extension in VS Code or Poistron. See README.md for
+% details.
+%
+% PDF tagging for the readability standards (figure alt text, tagged
+% headings and table headers). Requires LuaLaTeX and LaTeX 2025-06-01
+% or later. Check the result with PAC or Acrobat before submission.
+\DocumentMetadata{
+  lang=en-US,
+  pdfversion=2.0,
+  pdfstandard=ua-2,
+  tagging=on
+}
+
+% Document class
+\documentclass[12pt]{report}
+
+% Silence the warning and accept tagged math without MathML
+% As of Fall 2026, Graduate College does not require tagged equations
+\tagpdfsetup{math/mathml/luamml/load=false}
+
+% Allowing tagged tables, defaulting to first row.
+% Tables with multiple header rows, specify: \tagpdfsetup{table/header-rows={1,2}}
+% inside the thesistbl environment
+\tagpdfsetup{table/header-rows={1}}
+
+% Checking that LuaLaTeX and TeX Live 2026 or later is being used
+%% Providing command for pre-2020 kernels that lack this and are too old anyway
+\providecommand\IfFormatAtLeastTF[3]{#3}
+%% Checking TeX Live version
+\IfFormatAtLeastTF{2026/06/01}{}{%
+  \GenericError{}%
+  {This document requires LaTeX 2025-06-01 or later\MessageBreak
+  (TeX Live 2026 or newer). Found: \fmtversion}%
+  {Please update your TeX distribution.}%
+  {}%
+  \batchmode\stop
+}
+%% Checking that LuaLaTeX is being used.
+\usepackage{iftex}
+\RequireLuaTeX
+
+% Thesis style file
+\usepackage{latex/uithesis26}
+
+% Packages
+\usepackage[document]{ragged2e} % aligning text to the left
+\usepackage{amsmath} % for math
+\usepackage{unicode-math} % for accessible math
+\setmathfont{Latin Modern Math} % for accessible math
+\usepackage{booktabs} % for table formatting
+\usepackage{natbib} % for references
+\usepackage{multirow} % for tables
+\usepackage{array} % for tables produced by knitr and kableExtra
+\usepackage{graphicx} % for graphics
+\graphicspath{{./figures/}} % specifying graphics path
+\usepackage[table]{xcolor} % allowing text based color specification in tables
+\usepackage{float} % placement of tables and figures
+\usepackage{makecell} % helping with width issues in tables
+\usepackage{capt-of} % minimal \captionof that calls the kernel \caption,
+% must use this caption package for tagging
+
+% Float spacing
+\renewcommand{\topfraction}{0.9} % floats can fill up to 90% at the top
+\renewcommand{\bottomfraction}{0.8} % and up to 80% at the bottom
+\renewcommand{\textfraction}{0.1} % at least 10% of a mixed page is text
+\renewcommand{\floatpagefraction}{0.8} % float-only pages must be at least 80% full
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{6}
+
+% Links, PDF bookmarks, and metadata (readability standards)
+% Loaded after the other packages and before commands.tex, since some
+% custom commands redefine macros that hyperref also touches.
+% - bookmarks: PDF bookmarks for every TOC entry
+% - hidelinks: links work but are not boxed or colored, so text keeps
+% normal contrast
+% - pdfdisplaydoctitle: the PDF opens showing the title, not the file
+% name
+\usepackage[bookmarks=true, bookmarksnumbered=true, bookmarksopen=true,
+hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Title of Your Thesis},
+  pdfauthor={Your Full Name},
+  pdfsubject={Your Department},
+  pdfkeywords={keyword one, keyword two, keyword three},
+  pdflang={en-US},
+  pdfdisplaydoctitle=true
+}
+
+% \includeonly lets you compile a subset of the thesis while keeping
+% page numbers and cross-references from the last full build. Comment
+% out a line to skip that file; keep the list in sync with the
+% \include lines below.
+\includeonly{
+  front,
+  ch_01,
+  ch_02,
+  ch_03,
+  ch_04,
+  back,
+  references,
+  appendix_a
+}
+
+% Custom LaTeX commands
+\input{latex/commands.tex}
+
+\begin{document}
+
+\include{front}
+\include{ch_01}
+\include{ch_02}
+\include{ch_03}
+\include{ch_04}
+\include{back}
+\include{references}
+\include{appendix_a}
+
+\end{document}

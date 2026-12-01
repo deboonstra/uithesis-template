@@ -1,0 +1,24 @@
+\doublespace
+\Chapter{Conclusions} \label{ch:conclusion}
+
+\section{Summary}
+
+That covers the main pieces. Chapter~\ref{ch:intro} set up chapters, headings, citations, and cross-references. Chapter~\ref{ch:methods} used ordinary least squares to show numbered and aligned equations along with custom commands, and Chapter~\ref{ch:results} fit that model to the iris data, adding a figure with alt text and two tagged tables, one of them written by \texttt{script.R}. Appendix~\ref{app:supplement} shows how appendices are lettered and how their figures and tables are numbered.
+
+\section{Practical Tips}
+
+\subsection{Building Only What You Are Working On}
+
+A full thesis can take a while to compile. To speed things up, comment out the chapters you are not editing in the \verb|\includeonly| list in \texttt{main.tex}. Page numbers and cross-references stay as they were in the last full build, so remember to put everything back before you print or submit.
+
+\subsection{Adding a Chapter}
+
+Copy one of the existing chapter files, give it a new name such as \texttt{ch\_05.tex}, and add it to both the \verb|\includeonly| list and the \verb|\include| lines in \texttt{main.tex}. Add a matching folder under \texttt{figures/} and \texttt{tables/} if the chapter has its own figures or tables.
+
+\subsection{Checking the PDF Before Submission}
+
+The tagged PDF is built for the readability standards, but it is still worth checking. Open the final PDF in the PDF Accessibility Checker (PAC) or Adobe Acrobat and look for missing alt text, skipped heading levels, and tables without headers. The build log also lists figures that are missing alt text.
+
+\section{Future Work}
+
+This is where you would discuss what is left to do. Many theses end with a few directions for future research and the limitations of the current work. Keep it honest and specific; your committee will appreciate a clear sense of where the work stops.

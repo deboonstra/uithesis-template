@@ -1,0 +1,30 @@
+\doublespace
+\Chapter{Introduction} \label{ch:intro}
+
+\section{About This Template}
+
+This template produces a thesis or dissertation that follows the University of Iowa Graduate College formatting rules, including the readability standards introduced in fall 2026. The layout is handled by \texttt{latex/uithesis26.sty}, so margins, page numbers, heading styles, line spacing, and the front matter are all set for you. Your job is to write the content. Each chapter of this template is a short, working example of one thing you will likely need, and you can delete the example text as soon as you have seen how it works.
+
+The rest of this chapter covers the basics: how chapters and headings are set up, how to cite references, and how to point the reader to other parts of the thesis. Chapter~\ref{ch:methods} shows how to write equations, Chapter~\ref{ch:results} covers figures and tables, and Chapter~\ref{ch:conclusion} wraps up with some practical tips.
+
+\section{Chapters and Headings}
+
+Each chapter lives in its own file, such as \texttt{ch\_01.tex}, and is pulled into \texttt{main.tex} with \verb|\include|. A chapter starts with \verb|\doublespace| followed by \verb|\Chapter{Title}| and a label. Use the capitalized \verb|\Chapter| rather than \verb|\chapter|, since it resets the equation, figure, and table counters so they are numbered by chapter (Figure~\ref{fig:ols-observed-predicted}, Table~\ref{tbl:ols-estimates}, and so on).
+
+\subsection{Heading Levels}
+
+Below a chapter there are three heading levels. A \verb|\section| is centered and bold, a \verb|\subsection| is left aligned and bold, and a \verb|\subsubsection| is bold and indented half an inch. Type section titles in Title Case, since the style file does not change their capitalization. Chapter titles are converted to ALL CAPS automatically.
+
+\subsubsection{Nesting Headings}
+
+The readability standards ask that heading levels nest without skipping a level. In other words, a \verb|\subsubsection| should sit inside a \verb|\subsection|, never directly under a \verb|\section|. Following this rule keeps the PDF bookmarks and the tagged heading structure in order.
+
+\section{Citations}
+
+References are stored in \texttt{ref.bib} and formatted with the Chicago author-year style through \texttt{natbib}. Use \verb|\citet| when the author is part of the sentence and \verb|\citep| when the citation goes in parentheses. For example, generalized linear models were introduced by \citet{nelderwedderburn1972} and later extended to correlated data \citep{liangzeger1986}. You can cite several sources at once \citep{burnhamanderson2002, lamport1994} or add a page note, as in \citet[p.~121]{liangzeger1986}. Only sources you actually cite show up in the References section.
+
+\section{Cross-references}
+
+Put a \verb|\label| right after any chapter, section, figure, table, or equation you want to refer to, and use \verb|\ref| to print its number. A tie (\verb|~|) between the word and the reference, as in \verb|Chapter~\ref{ch:methods}|, keeps them on the same line. Labels are easier to manage with a short prefix that says what they point to, such as \texttt{ch:}, \texttt{sec:}, \texttt{fig:}, \texttt{tbl:}, or \texttt{eq:}. Every reference becomes a clickable link in the PDF.
+
+If a reference prints as ``??'', LaTeX needs one more pass to resolve it. Running \texttt{make} (or \texttt{latexmk}) handles this for you by compiling as many times as needed.

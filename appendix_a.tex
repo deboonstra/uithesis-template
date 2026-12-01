@@ -1,0 +1,31 @@
+\doublespace
+\appendix
+\Appendix{Supplementary Material} \label{app:supplement}
+
+Use \verb|\appendix| once, before the first appendix, and then start each appendix with \verb|\Appendix{Title}|. The heading prints as ``APPENDIX A'' and ``TITLE'' on a new line, and sections, equations, figures, and tables inside it are numbered A.1, A.2, and so on. For a second appendix, create \texttt{appendix\_b.tex}, start it with \verb|\Appendix{Another Title}| (without repeating \verb|\appendix|), and add it to \texttt{main.tex}.
+
+\section{Additional Derivations}
+
+Equations in an appendix are numbered by the appendix letter. Under the model in Equation~\eqref{eq:linear-model}, $\Ex\left(\y\right) = \X\bb$, so the expected value of the estimator in Equation~\eqref{eq:ols} is
+\begin{equation}
+  \Ex\left(\bbh\right) = \left(\X\Tr\X\right)^{-1}\X\Tr\Ex\left(\y\right) = \left(\X\Tr\X\right)^{-1}\X\Tr\X\bb = \bb,
+  \label{eq:ols-unbiased}
+\end{equation}
+so Equation~\eqref{eq:ols-unbiased} shows the OLS estimator is unbiased.
+
+\section{Additional Figures and Tables}
+
+Supplementary results often go in an appendix so the main chapters stay readable. Model checks are a good example. Figure~\ref{fig:ols-residuals} and Table~\ref{tbl:ols-fit} show that numbering picks up the appendix letter.
+
+\begin{figure}[htbp]
+  \centering
+  \thesisfig[Histogram of the 150 residuals from the regression of sepal length. The distribution is roughly bell shaped and centered at zero, with all residuals between about negative 0.8 and 0.8 centimeters, which supports the normal error assumption.]{appendix-a/ols-residuals.pdf}
+  \caption{Distribution of residuals (cm) from the OLS model in Table~\ref*{tbl:ols-estimates}. The dashed line marks zero.}
+  \label{fig:ols-residuals}
+\end{figure}
+
+\begin{thesistbl}[\small]
+  \input{tables/appendix-a/ols-fit.tex}
+  \captionof{table}{Fit statistics for the OLS model shown in Figure~\ref*{fig:ols-residuals}.}
+  \label{tbl:ols-fit}
+\end{thesistbl}

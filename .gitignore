@@ -1,0 +1,27 @@
+# LaTeX build files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Built PDF (remove this line if you want to commit it)
+/main.pdf
+
+# OS and editor clutter
+.DS_Store
+__MACOSX/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+Rplots.pdf

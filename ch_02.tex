@@ -1,0 +1,54 @@
+\doublespace
+\Chapter{Methods} \label{ch:methods}
+
+\section{Writing Equations}
+
+The template uses \texttt{amsmath} for equations and \texttt{unicode-math} with the Latin Modern Math font, which keeps math readable in the tagged PDF. Short expressions like $\Ex(y_{i}) = \x_{i}\Tr\bb$ go inline between dollar signs. Anything longer, or anything you plan to refer back to, belongs in a numbered \texttt{equation} environment. The examples in this chapter set up ordinary least squares (OLS) regression, which Chapter~\ref{ch:results} fits to the iris data.
+
+\subsection{Numbered Equations}
+
+A linear model for a response vector $\y$ of length $n$ can be written as
+\begin{equation}
+  \y = \X\bb + \beps, \qquad \beps \sim N\left(\symbf{0}, \sigma^{2}\I_{n}\right),
+  \label{eq:linear-model}
+\end{equation}
+where $\X$ is the $n \times p$ design matrix, $\bb \in \real^{p}$ holds the regression parameters, and $\sigma^{2}$ is the error variance. Equations are numbered by chapter, so you can point back to Equation~\eqref{eq:linear-model} anywhere in the thesis. Use \verb|\eqref| for equations, since it adds the parentheses for you.
+
+\subsection{Multi-line Equations}
+
+The \texttt{align} environment lines up several equations at the \verb|&| sign. Each line gets its own number unless you add \verb|\nonumber|:
+\begin{align}
+  \bbh &= \left(\X\Tr\X\right)^{-1}\X\Tr\y, \label{eq:ols} \\
+  \cov\left(\bbh\right) &= \sigma^{2}\left(\X\Tr\X\right)^{-1}. \label{eq:ols-cov}
+\end{align}
+Equation~\eqref{eq:ols} gives the OLS estimator, which minimizes the residual sum of squares $\left(\y - \X\bb\right)\Tr\left(\y - \X\bb\right)$, and Equation~\eqref{eq:ols-cov} gives its variance-covariance matrix.
+
+\subsection{Equations Inside Sentences}
+
+Equations are part of the sentence around them, so punctuate them like any other text. In practice $\sigma^{2}$ is unknown and is replaced by its unbiased estimate,
+\begin{equation}
+  \widehat{\sigma}^{2} = \frac{1}{n - p}\left(\y - \X\bbh\right)\Tr\left(\y - \X\bbh\right),
+  \label{eq:sigma-hat}
+\end{equation}
+and each coefficient is tested against zero with the statistic
+\begin{equation}
+  t_{j} = \frac{\widehat{\beta}_{j}}{\widehat{\sigma}\sqrt{\left[\left(\X\Tr\X\right)^{-1}\right]_{jj}}},
+  \label{eq:t-stat}
+\end{equation}
+which follows a $t$ distribution with $n - p$ degrees of freedom when $\beta_{j} = 0$. The standard errors, test statistics, and $p$-values in Table~\ref{tbl:ols-estimates} come from Equations~\eqref{eq:sigma-hat} and~\eqref{eq:t-stat}.
+
+\section{Custom Commands}
+
+Notation that shows up over and over is worth turning into a command. The file \texttt{latex/commands.tex} defines a few examples: \verb|\bb| prints $\bb$, \verb|\bbh| prints $\bbh$, \verb|\X| prints $\X$, \verb|\beps| prints $\beps$, \verb|\I| prints $\I$, and \verb|\Tr| prints the transpose symbol, as in $\X\Tr$. Defining notation once means that if you change your mind about how $\bbh$ should look, you change it in one place and every chapter updates.
+
+Use \verb|\symbf| for bold upright letters and \verb|\symbfit| for bold italic letters, such as Greek parameters. These come from \texttt{unicode-math} and work better with accents than \verb|\mathbf| or \verb|\boldsymbol|.
+
+\section{Lists}
+
+Lists work as usual. A numbered list uses \texttt{enumerate}:
+\begin{enumerate}
+  \item State the model and its assumptions.
+  \item Describe how the parameters are estimated.
+  \item Explain how you will judge whether the method works.
+\end{enumerate}
+A bulleted list uses \texttt{itemize} in the same way. Keep list items short; if an item needs more than a few sentences, it probably wants to be a paragraph.

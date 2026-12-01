@@ -1,0 +1,52 @@
+% This file specifies information specific to your thesis, such as your
+% title, advisor, dedication, etc.
+
+% To remove an optional component, change its "true" to "false"
+% (for example, \ackfalse). Commenting a line out only works for
+% components that are off by default (copyright page and dedication).
+\titlepgtrue
+\copyrighttrue %(optional)
+\acktrue %(optional)
+\dedicationtrue %(optional)
+\tablecontentstrue
+\tablespagetrue % required when there is more than one table
+\figurespagetrue % required when there is more than one figure
+
+\title{Title of Your Thesis: Written in Title Case, with a Subtitle if You Like}
+\author{Your Full Name}
+\degree{Doctor of Philosophy} % or Master of Science, etc.
+\dept{Your Department}
+\submitdate{December 2026}
+\copyrightyear{2026} % your graduation year
+\advisor{Advisor Name}
+\membera{Committee Member One}
+\memberb{Committee Member Two}
+\memberc{Committee Member Three}
+\memberd{Committee Member Four} % optional; delete this line if unused
+
+\newcommand{\abstextwithesis}
+{
+  This is where the abstract goes. It should state the problem you set out to solve, the approach you took, and what you found, in language a reader in your field can follow without opening the rest of the thesis. Most abstracts run one or two paragraphs.
+
+  A blank line starts a new paragraph, just as it does in the chapters. The abstract is double spaced and top aligned, and its heading is added for you, so there is nothing to format by hand here.
+}
+
+\newcommand{\pubabstextwithesis}
+{
+  The public abstract describes your work for a general audience. Skip the jargon, explain why the problem matters, and say what you learned. The Graduate College asks you to aim for 250 words or fewer.
+}
+
+\newcommand{\acknowledgement}
+{
+  Thank the people who helped you get here: your advisor, committee, colleagues, friends, and family. Mention any funding sources that require acknowledgment.
+}
+
+\newcommand{\dedication}
+{
+  \begin{center}
+    \textit{To someone who matters to you.}
+  \end{center}
+}
+
+\beforepreface
+\afterpreface

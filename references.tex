@@ -1,0 +1,11 @@
+% References: entries are single spaced, with a blank line between
+% entries, matching the TOC, LOT, and LOF.
+%   - \singlespace sets the line spacing within each entry
+%   - \bibsep (natbib) sets the space between entries to one single
+%     spaced line (1.1\li), the same blank line used in the TOC
+\renewcommand\bibsection{\chapter{References}\thispagestyle{mainstyle}}
+\setlength{\bibsep}{1.1\li}
+\singlespace
+\bibliographystyle{latex/chicago}
+\bibliography{ref}
+\doublespace

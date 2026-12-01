@@ -1,0 +1,535 @@
+% uithesis26.sty (LaTeX 2e thesis style file)
+
+% Original author: Larry Peterson, 1998
+% Revisions by: John Castelloe, 1999
+% Revisions by: Patrick Breheny, 2009
+% Revisions by: Daniel Erik Boonstra, 2026 (readability standards, PDF tagging,
+% template release)
+
+% Purpose: for assistance in writing a mathematical/statistical Ph.D.
+% thesis at the University of Iowa, updated for the Graduate College
+% readability standards introduced in fall 2026.
+
+% REQUIRED STYLE AND FORMATTING
+% Sources: Graduate College "Readability Standards for Thesis and
+% Dissertation" (fall 2026) and its Word thesis template. Items marked
+% [here] are handled by this file; items marked [elsewhere] must be
+% handled in main.tex or the chapter files.
+
+% Page layout
+% - US letter paper. [here]
+% - Margins of at least 1 inch on all sides of every page, including
+% the front matter, and the same throughout. All text, tables, and
+% figures stay inside the 1 inch margins. [here]
+% - Page numbers in Arabic numerals throughout. The title page counts as page 1
+% but shows no number, so the next page is numbered 2. [here]
+% - Page numbers in the same place on every page: centered at the bottom, inside
+% the 1 inch bottom margin (centered horizontally and vertically). [here]
+
+% Text
+% - Readable font size (10 to 12 point) with good color contrast. This thesis
+% uses 12 point. [elsewhere: \documentclass[12pt]]
+% - Paragraph text left aligned, not justified. [elsewhere: ragged2e]
+% - Line spacing of 1.5 or double, used consistently. This template is double
+% spaced. [here]
+% - Extra space between paragraphs and around headings set by the style, never
+% added by hand. [here]
+% - Hyperlinks use descriptive link text. [elsewhere]
+
+% Front matter, in order
+% - Title page (required): title, degree, graduation month and year, and
+% committee members, with "Thesis Supervisor" after the supervisor's
+% name. [here]
+% - Copyright page (optional): graduation year as the copyright year.
+% [here, set with \copyrightyear]
+% - Dedication (optional): top aligned, same line spacing as the rest
+% of the thesis. [here]
+% - Acknowledgments (optional): top aligned, same line spacing. [here]
+% - Abstract (required): top aligned, same line spacing. [here]
+% - Public abstract (required): top aligned, same line spacing, aim for 250
+% words or fewer. [here, word count elsewhere]
+% - Table of contents (required). [here]
+% - List of tables and list of figures (required when there is more than one
+% table or figure). [here]
+
+% Headings (Word template styles)
+% - Heading 1: centered, ALL CAPS, not bold, single spaced. Used for Dedication,
+% Acknowledgments, Abstract, Public Abstract, Table of Contents, List of Tables,
+% List of Figures, chapter titles, References, and appendices. [here]
+% - Heading 2 (\section): centered, bold, Title Case. [here, Title Case typed in
+% the chapter files]
+% - Heading 3 (\subsection): left aligned, bold, Title Case. [here]
+% - Heading 4 (\subsubsection): left aligned, bold, indented 0.5 inch. [here]
+% - Heading levels nested without skipping a level. [elsewhere]
+% - Chapters numbered, each with a descriptive title. [here]
+% - More than one appendix: each gets a letter (Appendix A, B, ...).
+% Start the first with \appendix, then each with \Appendix{Title}. [here]
+% - References at the end of each chapter or the end of the thesis, presented
+% consistently. [elsewhere: references.tex]
+
+% Table of contents, list of tables, list of figures
+% - TOC includes every Heading 1, including all front matter headings.
+% Subheadings are optional (this thesis lists \section and \subsection). [here]
+% - TOC, LOT, and LOF entries single spaced within an entry, with a
+% blank line between entries. [here]
+% - Entries match their headings and captions, show correct page
+% numbers, and link to them. [here, links need hyperref in main.tex]
+
+% Tables and figures
+% - Descriptive captions, numbered consecutively (chapter number in
+% the numbering is allowed). Captions single spaced. [here]
+% - Placed above, below, or next to the text; gaps around them are allowed when
+% they are larger than half a page. [elsewhere]
+% - Figures have descriptive alt text. [elsewhere]
+% - Tables kept simple: no merged cells, multiple header rows, or nested tables;
+% at least one header row or column; color never the only way to convey
+% meaning. [elsewhere]
+
+% PDF
+% - Bookmarks included. [elsewhere: hyperref]
+% - Metadata set: author, title, subject, keywords, and language, with the title
+% (not the file name) shown when the PDF opens. [elsewhere: hyperref]
+
+\makeatletter
+
+% Margins: the text block (text, tables, figures) is exactly 1 inch from
+% every edge. The page number sits outside the text block, centered
+% horizontally and vertically in the 1 inch bottom margin. footskip is
+% the distance from the bottom of the text block to the number's
+% baseline: half an inch (36pt) to the middle of the margin plus about
+% half the height of a 12pt digit, so the digits themselves are
+% centered.
+\RequirePackage[letterpaper, margin=1in, headheight=0pt, headsep=0pt,
+footskip=40pt]{geometry}
+
+\newlength{\li} \setlength{\li}{12pt}
+\newlength{\si} \setlength{\si}{.4in}
+\setlength{\parindent}{\si}
+\brokenpenalty=10000
+% Lets LaTeX rebreak a paragraph with a little extra space when a line
+% would otherwise run past the right margin (for example, around
+% "Chapter~\ref{...}" or long hyphenated words). Normal lines are not
+% affected.
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\singlespace}{\baselineskip 1.1\li}
+\newcommand{\doublespace}{\baselineskip 2.0\li}
+
+% Define headers and footers
+% Every page after the title page uses the same style: no header and
+% the page number centered in the bottom margin, outside the text block,
+% so large tables and figures can't collide with it. frontstyle,
+% mainstyle, and plain are all set to this style so that \chapter,
+% \chapter*, and explicit \thispagestyle{mainstyle} calls all produce
+% the same result.
+\def\ps@thesisstyle{%
+  \def\@oddhead{}%
+  \def\@evenhead{}%
+  \def\@oddfoot{\hfil\rm\thepage\hfil}%
+\def\@evenfoot{\hfil\rm\thepage\hfil}}
+\let\ps@frontstyle\ps@thesisstyle
+\let\ps@mainstyle\ps@thesisstyle
+\let\ps@plain\ps@thesisstyle
+
+\newcommand{\setsty}{%
+  \setlength{\parindent}{\si}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\topsep}{0pt}%
+  \setlength{\parskip}{0pt}%
+  \setlength{\partopsep}{0pt}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\abovedisplayskip}{10pt}%
+  \setlength{\belowdisplayskip}{10pt}%
+  \setlength{\abovedisplayshortskip}{10pt}%
+  \setlength{\belowdisplayshortskip}{10pt}%
+  \setlength{\floatsep}{3\li}%
+  \setlength{\textfloatsep}{3\li}%
+  \setlength{\intextsep}{2\li}%
+  \renewcommand{\arraystretch}{1.2}%
+}
+
+\def\cl@chapter{\@elt{section}\@elt{footnote}}
+\def\thefigure{\arabic{chapter}.\arabic{figure}}
+\def\thetable{\arabic{chapter}.\arabic{table}}
+\def\theequation{\arabic{chapter}.\arabic{equation}}
+
+\newcommand{\Chapter}[1]{\def\thechapter{\arabic{chapter}}
+  \setcounter{equation}{0}
+  \setcounter{figure}{0}
+  \setcounter{table}{0}
+  \chapter{#1}
+\thispagestyle{mainstyle}}
+
+% Heading spacing. Every heading sits the same distance from whatever
+% is above and below it (body text or another heading): about 32.5pt
+% baseline to baseline, single spaced if the heading wraps.
+%   \thesis@headabove: space above a heading that follows body text
+%   \thesis@headbelow: space below a heading, before body text
+% A heading that directly follows another heading gets
+% \thesis@stackskip, which tops up the gap to the same distance (LaTeX
+% normally drops the space above a heading in that case).
+\newlength{\thesis@headabove} \setlength{\thesis@headabove}{1.5\li}
+\newlength{\thesis@headbelow} \setlength{\thesis@headbelow}{8.5pt}
+\newcommand{\thesis@stackskip}{%
+  \if@nobreak\ifvmode
+  \nobreak\vskip\dimexpr 2\li-\normalbaselineskip\relax
+\fi\fi}
+
+% Heading 1 (chapters, References, appendices): centered, ALL CAPS, not
+% bold, single spaced, with the number and title on one line, as in
+% "CHAPTER 1" and  "TITLE" on a new line.
+% Built with \centering in a group instead of the center environment:
+% center's end-of-environment handling interacts with the blank line
+% that usually follows \Chapter{...} and made LaTeX drop the space
+% above the chapter's first \section.
+\renewcommand{\@chapapp}{CHAPTER}
+\renewcommand{\@makechapterhead}[1]
+{
+  {\setsty\centering\normalfont\normalsize
+    \ifnum \c@secnumdepth >\m@ne
+    \uppercase{\@chapapp~\thechapter\\}\fi
+  \uppercase{#1}\par}
+  \vskip \li
+  % indent the first paragraph after the heading, like every other
+  % paragraph (LaTeX's default leaves it unindented)
+  \@afterindenttrue
+  \def\thechapter{\arabic{chapter}}
+\setsty}
+
+% Heading 1 for unnumbered headings (TABLE OF CONTENTS, LIST OF TABLES,
+% LIST OF FIGURES)
+\renewcommand{\@makeschapterhead}[1]
+{
+  {\setsty\centering\normalfont\normalsize \uppercase{#1}\par}
+  \vskip \li
+  \@afterindenttrue
+\setsty}
+
+% Heading 1 under PDF tagging. With \DocumentMetadata, LaTeX replaces
+% \chapter with a template-based version that ignores \@makechapterhead
+% and \@makeschapterhead, so the same layout is set here through the
+% template instances. Without tagging this block is skipped and the
+% definitions above are used.
+\ifdefined\ParseLaTeXeHeading
+\EditInstance{heading}{chapter}{
+  placement            = top,
+  after-penalty-vspace = 0pt,
+  after-vspace         = \li,
+  para-indent          = true,
+  prefix               = \@chapapp,
+  heading-decls        = \centering\normalfont\normalsize,
+  title-decls          = {},
+}
+\EditInstance{headformat}{chapter}{
+  number-title-sep = 0pt,
+  title-format     = \MakeUppercase{#1},
+}
+\fi
+
+\setcounter{secnumdepth}{3}
+
+% Heading 2 (\section): centered, bold, single spaced if it wraps
+\renewcommand{\section}{\thesis@stackskip
+  \@startsection{section}{1}{\z@}
+  {\thesis@headabove}{\thesis@headbelow}
+{\normalfont\normalsize\bfseries\centering}}
+% Heading 3 (\subsection): left aligned, bold, single spaced if it wraps
+\renewcommand{\subsection}{\thesis@stackskip
+  \@startsection{subsection}{2}{\z@}
+  {\thesis@headabove}{\thesis@headbelow}
+{\normalfont\normalsize\bfseries\raggedright}}
+% Heading 4 (\subsubsection): left aligned, bold, indented 0.5 inch,
+% single spaced if it wraps. The indent is set with \setlength rather
+% than \leftskip=0.5in, because PDF tagging reads this argument as
+% key-value input and an "=" breaks it.
+\renewcommand{\subsubsection}{\thesis@stackskip
+  \@startsection{subsubsection}{3}{\z@}
+  {\thesis@headabove}{\thesis@headbelow}
+{\normalfont\normalsize\bfseries\raggedright\setlength{\leftskip}{0.5in}}}
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}
+{1\li} {1pt} {\normalsize \em}}
+\renewcommand{\subparagraph}{\@startsection{subparagraph}{4}{\z@}
+{1\li} {1pt} {\normalsize \rm}}
+
+% Appendices. Call \appendix once before the first appendix, then start
+% each appendix with \Appendix{Title}. The heading prints as
+% "APPENDIX A" and "TITLE" on a new line, and figures, tables, equations, and
+% sections are numbered A.1, A.2, and so on.
+\renewcommand{\appendix}{\par \setcounter{chapter}{0}
+  \setcounter{section}{0}
+  % back.tex sets secnumdepth to -1 so References is unnumbered; turn
+  % numbering back on so the appendices get their letters
+  \setcounter{secnumdepth}{3}
+  % keeps hyperref link targets for appendices separate from chapters
+  \@ifundefined{theHchapter}{}{\gdef\theHchapter{\Alph{chapter}}}
+  \def\@chapapp{APPENDIX}\renewcommand{\thechapter}{\Alph{chapter}}
+  \renewcommand{\thesection}{\Alph{chapter}.\arabic{section}}
+  \renewcommand{\thesubsection}
+  {\Alph{chapter}.\arabic{section}.\arabic{subsection}}
+  \renewcommand{\theequation}{\Alph{chapter}.\arabic{equation}}
+  \renewcommand{\thefigure}{\Alph{chapter}.\arabic{figure}}
+  \renewcommand{\thetable}{\Alph{chapter}.\arabic{table}}
+  % "APPENDIX" label in the TOC, with a blank line above it like every
+  % other TOC entry
+  \addtocontents{toc}{\protect\vspace{\protect\baselineskip}}
+\addtocontents{toc}{\hspace{-32pt} APPENDIX} }
+\newcommand{\Appendix}[1]{
+  \setcounter{equation}{0}
+  \setcounter{figure}{0}
+  \setcounter{table}{0}
+  \chapter{#1}
+  \thispagestyle{mainstyle}
+  \renewcommand{\thechapter}{\Alph{chapter}}
+  \renewcommand{\thesection}{\Alph{chapter}.\arabic{section}}
+  \renewcommand{\thesubsection}
+  {\Alph{chapter}.\arabic{section}.\arabic{subsection}}
+  \renewcommand{\theequation}{\Alph{chapter}.\arabic{equation}}
+  \renewcommand{\thefigure}{\Alph{chapter}.\arabic{figure}}
+\renewcommand{\thetable}{\Alph{chapter}.\arabic{table}} }
+
+% TOC entry helper: adds a hyperlink anchor when hyperref is loaded,
+% then writes the entry. Called right after a heading so the link and
+% bookmark land on the heading's page.
+\newcommand{\thesis@tocentry}[1]{%
+  \@ifundefined{phantomsection}{}{\phantomsection}%
+\addcontentsline{toc}{head}{#1}}
+
+% Adds a blank line before every entry of the given TOC level (#1) at
+% depth #2, so the TOC reads as single spaced entries with a blank line
+% between them. Levels deeper than tocdepth are not listed, so they get
+% no blank line either.
+\newcommand{\thesis@spacetoc}[2]{%
+  \expandafter\let\csname thesis@old@l@#1\expandafter\endcsname
+  \csname l@#1\endcsname
+  \expandafter\def\csname l@#1\endcsname{%
+    \ifnum #2>\c@tocdepth\else\vspace{\baselineskip}\fi
+\csname thesis@old@l@#1\endcsname}}
+
+\renewcommand{\tableofcontents}
+{
+  \chapter*{TABLE OF CONTENTS}%
+  {\thesis@spacetoc{head}{0}\thesis@spacetoc{chapter}{0}%
+    \thesis@spacetoc{section}{1}\thesis@spacetoc{subsection}{2}%
+    \thesis@spacetoc{subsubsection}{3}%
+\@starttoc{toc}}}
+\renewcommand{\listoffigures}
+{
+\chapter*{LIST OF FIGURES}\thesis@tocentry{LIST OF FIGURES}\@starttoc{lof}}
+\renewcommand{\listoftables}   {
+\chapter*{LIST OF TABLES}\thesis@tocentry{LIST OF TABLES}\@starttoc{lot}}
+\def\toclevel@head{0} % bookmark level for front matter entries
+\newcommand{\l@head}            {\@dottedtocline{0}{0.0em}{1.5em}}
+\renewcommand{\l@chapter}       {\@dottedtocline{0}{2.0em}{1.5em}}
+\renewcommand{\l@section}       {\@dottedtocline{1}{3.5em}{2.3em}}
+\renewcommand{\l@subsection}    {\@dottedtocline{2}{5.8em}{3.2em}}
+\renewcommand{\l@subsubsection} {\@dottedtocline{3}{9.0em}{4.1em}}
+\renewcommand{\l@paragraph}     {\@dottedtocline{4}{11em}{5em}}
+\renewcommand{\l@subparagraph}  {\@dottedtocline{5}{13em}{6em}}
+
+\def\dept#1{\gdef\@dept{#1}}
+\def\advisor{\gdef\@advisor}
+\def\submitdate#1{\gdef\@submitdate{#1}}
+\def\copyrightyear#1{\gdef\@copyrightyear{#1}}
+% Degree named on the title page. Defaults to Doctor of Philosophy; set
+% \degree{Master of Science} (or similar) in front.tex to change it.
+\def\degree#1{\gdef\@degree{#1}}
+\def\@degree{Doctor of Philosophy}
+\def\@title{}
+\def\@author{}
+\def\@dept{}
+\def\membera{\gdef\@membera}
+\def\memberb{\gdef\@memberb}
+\def\memberc{\gdef\@memberc}
+% Optional fifth committee member. When set, an extra row is added to
+% the title page committee list.
+\def\@memberd{}
+\def\@memberdrow{}
+\def\memberd#1{\gdef\@memberd{#1}\gdef\@memberdrow{\\ & #1}}
+\def\@submitdate{\ifcase\the\month\or
+  January\or February\or March\or April\or May\or June\or
+  July\or August\or September\or October\or November\or December\fi
+\space \number\the\year}
+
+% Default copyright year is the compile year. Set \copyrightyear{YYYY}
+% in front.tex to match your graduation year. (Uses \the\year rather
+% than \number\the\year, which broke the line break after the year.)
+\def\@copyrightyear{\the\year}
+
+\newif\iftitlepg   \titlepgtrue    %true
+\newif\ifcopyright  \copyrightfalse
+\newif\ifdedication  \dedicationfalse
+\newif\ifack        \acktrue    %true
+\newif\iftablecontents  \tablecontentstrue   %true
+\newif\iftablespage  \tablespagefalse
+\newif\iffigurespage  \figurespagetrue     %true
+%BEGIN JMC
+\newif\ifabswithesis \abswithesistrue       %true
+\newif\ifpubabswithesis \pubabswithesistrue       %true
+%END JMC
+
+\def\abswithesis{
+  \newpage
+  \thispagestyle{frontstyle}
+  \doublespace
+  \prefacesection{ABSTRACT}
+  \abstextwithesis
+}
+
+\def\pubabswithesis{
+  \newpage
+  \thispagestyle{frontstyle}
+  \doublespace
+  \prefacesection{PUBLIC ABSTRACT}
+  \pubabstextwithesis
+}
+
+% Title page is page 1 and shows no number, so the first page after it
+% is numbered 2.
+\def\titlepg{%
+  \newpage
+  \pagenumbering{arabic}
+  \thispagestyle{empty}
+  \singlespace
+  \null\vskip1.25in
+  \begin{center}
+    {\normalsize\uppercase\expandafter{\@title}}
+  \end{center}
+  \vfill
+  \begin{center}
+    \rm   by\\
+    \vskip \li
+    \singlespace
+    \@author\\
+  \end{center}
+  \vfill
+  \begin{center}
+    {\rm
+      \vskip \li
+      A thesis submitted in partial fulfillment of the\\
+      requirements for the \@degree\\
+      degree in {\@dept}\\
+      in the Graduate College of\\
+    The University of Iowa}
+  \end{center}
+  \vskip 2\li
+  \begin{center}
+    \rm \@submitdate \\
+  \end{center}
+  \vskip 2\li
+  \begin{center}
+    {\rm
+      \begin{tabular}{rl}
+        Thesis Committee:& \@advisor, Thesis Supervisor \\
+        & \@membera \\
+        & \@memberb \\
+        & \@memberc \@memberdrow
+    \end{tabular}}
+  \end{center}
+\vskip.5in}
+
+\def\copyrightpage{
+  \newpage
+  \null\vfill
+  \thispagestyle{frontstyle}
+  \begin{center}
+    {\normalsize Copyright by\\ \vskip 1pt
+      {\normalsize\uppercase\expandafter{\@author}}\\ \vskip 1 pt
+      \@copyrightyear\\ \vskip 1pt
+    All Rights Reserved}
+  \end{center}
+  \vskip 1.0in
+\vfill}
+
+% Dedication: top aligned, double spaced, with a heading
+\def\dedicationpage{
+  \newpage
+  \thispagestyle{frontstyle}
+  \doublespace
+  \prefacesection{DEDICATION}
+  \dedication
+}
+
+\def\ackpage{
+  \newpage
+  \pagestyle{frontstyle}
+  \doublespace
+  \prefacesection{ACKNOWLEDGMENTS}
+  \indent
+  \acknowledgement
+}
+
+\def\beforepreface{
+  %\raggedright
+  \raggedbottom
+  %BEGIN JMC
+  \iftitlepg\titlepg\fi      %3/9/98
+  \ifcopyright\copyrightpage\fi    %3/9/98
+  \ifdedication\dedicationpage\fi    %3/9/98
+  \ifack\ackpage\fi      %3/9/98
+  \ifabswithesis\abswithesis\fi
+  \ifpubabswithesis\pubabswithesis\fi
+  \pagestyle{frontstyle}
+  \doublespace
+}
+
+% Front matter heading (Heading 1): centered, ALL CAPS, not bold. Built
+% on \chapter* so it uses the same Heading 1 layout as the TABLE OF
+% CONTENTS and gets tagged as an H1 heading in the tagged PDF. Writes a
+% TOC entry (and bookmark/link target when hyperref is loaded) right
+% after the heading.
+\def\prefacesection#1{%
+  \chapter*{#1}%
+  \thesis@tocentry{#1}%
+\setsty}
+
+% TOC, LOT, and LOF entries are single spaced with a blank line between
+% entries. Body text is double spaced afterward.
+% Captions in the body stay single spaced because LaTeX resets the line
+% spacing inside floats.
+\def\afterpreface{\newpage
+  \singlespace
+  \raggedbottom
+  \iftablecontents\tableofcontents\fi
+  \newpage
+  \iftablespage
+  {\addvspace{10pt}
+    \let\saveaddvspace=\addvspace
+    \def\addvspace##1{}
+    % TOC entry for LIST OF TABLES is written inside \listoftables
+    \addtocontents{lot}{Table}
+    \addtocontents{lot}{\protect\vspace{\li}}
+
+    \let\l@tableOLD \l@table
+
+    \renewcommand{\l@table}{\vspace{\baselineskip}\l@tableOLD}
+    \listoftables
+  \let\addvspace=\saveaddvspace}
+  \newpage
+  \fi
+  \iffigurespage
+  {\addvspace{30pt}
+    \let\saveaddvspace=\addvspace
+    \def\addvspace##1{}
+    % TOC entry for LIST OF FIGURES is written inside \listoffigures
+    \addtocontents{lof}{Figure}
+    \addtocontents{lof}{\protect\vspace{\li}}
+
+    \let\l@figureOLD \l@figure
+
+    \renewcommand{\l@figure}{\vspace{\baselineskip}\l@figureOLD}
+    \listoffigures
+  \let\addvspace=\saveaddvspace}
+  \newpage
+  \fi
+  % "CHAPTER" label in the TOC, with a blank line above it like every
+  % other TOC entry. Sits outside the figures block so it appears
+  % whether or not there is a list of figures.
+  \addtocontents{toc}{\protect\vspace{\protect\baselineskip}}
+  \addtocontents{toc}{\hspace{-32pt} CHAPTER}
+  \pagestyle{mainstyle}
+  %\raggedright
+  \raggedbottom
+  \doublespace
+}
+
+\makeatother

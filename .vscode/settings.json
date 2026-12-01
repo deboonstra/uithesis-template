@@ -1,0 +1,68 @@
+{
+  // Formatting: LaTeX Workshop formats .tex files with tex-fmt, a single
+  // fast binary (https://github.com/WGUNDERWOOD/tex-fmt). If you'd rather
+  // not install it, change "tex-fmt" to "latexindent", which ships with
+  // TeX Live.
+  "[latex]": {
+    "editor.defaultFormatter": "James-Yu.latex-workshop",
+    "editor.tabSize": 2
+  },
+  "[bibtex]": {
+    "editor.tabSize": 2
+  },
+  "latex-workshop.formatting.latex": "tex-fmt",
+
+  // Build only when you ask (Ctrl+Alt+B / Cmd+Option+B, or the green
+  // play button). Change to "onSave" to rebuild every time you save.
+  "latex-workshop.latex.autoBuild.run": "never",
+
+  // Build tools. Both end up calling latexmk, which reads .latexmkrc,
+  // so they produce the same PDF as running `make` in a terminal.
+  //   - make: the default, same as typing `make`
+  //   - latexmk: for systems without make (for example, Windows)
+  "latex-workshop.latex.tools": [
+    {
+      "name": "make",
+      "command": "make",
+      "args": ["-C", "%DIR%"]
+    },
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": ["%DOC_EXT%"]
+    }
+  ],
+  // The first recipe is the default. To switch, run "LaTeX Workshop:
+  // Build with recipe" from the command palette, or reorder this list.
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "make",
+      "tools": ["make"]
+    },
+    {
+      "name": "latexmk (no make)",
+      "tools": ["latexmk"]
+    }
+  ],
+
+  // Clean up auxiliary files with latexmk, which works with or without
+  // make installed
+  "latex-workshop.latex.clean.method": "command",
+  "latex-workshop.latex.clean.command": "latexmk",
+  "latex-workshop.latex.clean.args": ["-c", "%TEX%"],
+
+  // Always build main.tex, even when a chapter file is open. If you move
+  // the thesis into a subfolder of a larger repository, change this to
+  // that path (for example, "thesis/main.tex").
+  "latex-workshop.latex.rootFile.useSubFile": false,
+  "latex-workshop.latex.search.rootFiles.include": ["main.tex"],
+  "latex-workshop.latex.rootFile.doNotPrompt": true,
+
+  // Put main.pdf next to main.tex, where `make` also puts it
+  "latex-workshop.latex.outDir": "%DIR%",
+
+  // Open the PDF in a VS Code tab. Ctrl+click (Cmd+click) in the PDF
+  // jumps to the matching source line, and "SyncTeX from cursor" jumps
+  // the other way.
+  "latex-workshop.view.pdf.viewer": "tab"
+}

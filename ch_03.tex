@@ -1,0 +1,55 @@
+\doublespace
+\Chapter{Results} \label{ch:results}
+
+The examples in this chapter come from an OLS regression fit to the iris data \citep{fisher1936}, which records sepal and petal measurements for 50 flowers from each of three species. Sepal length is regressed on sepal width, petal length, and species, with setosa as the reference species, so the design matrix in Equation~\eqref{eq:linear-model} has $p = 5$ columns and $n = 150$ rows. The analysis lives in \texttt{script.R}, written in R \citep{rcore}, which saves the figure and the table of estimates used below.
+
+\section{Figures}
+
+Figures go in the \texttt{figures/} folder, organized into one subfolder per chapter. Since \texttt{main.tex} sets the graphics path, you only need the path below \texttt{figures/}, such as \texttt{ch-03/ols-observed-predicted.pdf}. Save plots as PDF when you can; they stay sharp at any zoom level. In R, \texttt{ggplot2::ggsave("plot.pdf", width = 6.5, height = 4.5)} gives a figure that fits the text width, which is what \texttt{script.R} does.
+
+Use \verb|\thesisfig| instead of \verb|\includegraphics|. It scales the figure to the text width and takes the alt text as an optional argument. Alt text is required by the readability standards and is read aloud by screen readers, so describe what the figure shows and what the reader should take away from it, in plain text with no math. Figure~\ref{fig:ols-observed-predicted} is an example.
+
+\begin{figure}[htbp]
+  \centering
+  \thesisfig[Scatter plot of observed sepal length against sepal length predicted by the regression model, for 150 iris flowers, with a dashed diagonal line where observed equals predicted. Points cluster tightly around the line, with setosa flowers at the low end, versicolor in the middle, and virginica at the high end, so the model fits all three species well.]{ch-03/ols-observed-predicted.pdf}
+  \caption{Observed versus predicted sepal length (cm) from the OLS model. The dashed line marks perfect agreement. Colors and point shapes both identify the species.}
+  \label{fig:ols-observed-predicted}
+\end{figure}
+
+The caption goes below the figure and the \verb|\label| goes after the caption. Captions are single spaced automatically. If you leave out the alt text, the build still works but the log shows a warning, which makes it easy to find figures you still need to describe.
+
+\section{Tables}
+
+Tables go inside the \texttt{thesistbl} environment, which centers the table, keeps its caption at full size, and takes an optional font size for the body. For example,
+\verb|\begin{thesistbl}[\small]|
+sets the body in small type. Put the caption after the table with \verb|\captionof{table}{...}|. The tagging code needs this command from the \texttt{capt-of} package rather than the plain \verb|\caption|.
+
+\begin{thesistbl}
+  \begin{tabular}{lccc}
+    \toprule
+    Species & Sepal length & Sepal width & Petal length \\
+    \midrule
+    Setosa & 5.01 & 3.43 & 1.46 \\
+    Versicolor & 5.94 & 2.77 & 4.26 \\
+    Virginica & 6.59 & 2.97 & 5.55 \\
+    \bottomrule
+  \end{tabular}
+  \captionof{table}{Mean flower measurements (cm) by species in the iris data, with 50 flowers per species.}
+  \label{tbl:iris-means}
+\end{thesistbl}
+
+Table~\ref{tbl:iris-means} is typed directly into the chapter. For results that come out of an analysis, it is easier to have R write the table to a file and pull it in with \verb|\input|, as in Table~\ref{tbl:ols-estimates}. When you rerun the analysis, the thesis picks up the new numbers on the next build.
+
+\begin{thesistbl}[\small]
+  \input{tables/ch-03/ols-estimates.tex}
+  \captionof{table}[OLS estimates for the regression of sepal length on sepal width, petal length, and species.]{OLS estimates for the regression of sepal length (cm) on sepal width, petal length, and species, with setosa as the reference species. SE is the standard error, and $t$ is the test statistic from Equation~\eqref{eq:t-stat} on 145 degrees of freedom.}
+  \label{tbl:ols-estimates}
+\end{thesistbl}
+
+\subsection{Tables from R}
+
+The file \texttt{script.R} builds Table~\ref{tbl:ols-estimates} with \texttt{kable()} from the \texttt{knitr} package and \texttt{kable\_styling()} from the \texttt{kableExtra} package. Setting \texttt{table.envir = NULL} in \texttt{kable\_styling()} leaves out the surrounding \texttt{table} float, since \texttt{thesistbl} already provides one, but \texttt{kableExtra} still writes an empty \verb|\begin{}| and \verb|\end{}| around the table. Two calls to \texttt{gsub()} at the end of the pipe remove them before the file is saved. Setting \texttt{escape = FALSE} lets the column names and cells contain math, such as $t$ and $-$0.956.
+
+\subsection{Keeping Tables Accessible}
+
+The readability standards ask for simple tables: one header row, no merged cells, and no nested tables. The first row of every table is tagged as its header by default. If a table really does need two header rows, add \verb|\tagpdfsetup{table/header-rows={1,2}}| as the first line inside its \texttt{thesistbl} environment. Never use color as the only way to show a difference; pair it with bold text, a symbol, or a note, as the point shapes do in Figure~\ref{fig:ols-observed-predicted}.
